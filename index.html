@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+    /* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    min-height: 100vh;
+}
+
+/* ================= HEADINGS ================= */
+h1 {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 6px;
+}
+
+p {
+    text-align: center;
+    font-size: 14px;
+    color: #2e7d32;
+    margin-top: 0;
+}
+
+/* ================= LAYOUT ================= */
+body > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+    padding: 40px;
+    width: 100%;
+}
+
+/* ================= LEFT CARD ================= */
+#left {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    width: 320px;
+    flex-shrink: 0;
+    box-shadow: 0 12px 30px rgba(27, 94, 32, 0.15);
+    border-top: 6px solid #43a047;
+}
+
+label {
+    font-weight: 600;
+    color: #1b5e20;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #c8e6c9;
+    font-size: 14px;
+    margin-bottom: 14px;
+    transition: all 0.25s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #43a047;
+    box-shadow: 0 0 8px rgba(67, 160, 71, 0.35);
+}
+
+/* ================= BUTTON ================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #43a047, #2e7d32);
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(46, 125, 50, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ================= RIGHT CARD ================= */
+#right {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    min-height: 300px;
+    flex: 1;
+    box-shadow: 0 12px 30px rgba(27, 94, 32, 0.15);
+    border-top: 6px solid #2e7d32;
+}
+
+#total {
+    color: #1b5e20;
+    margin: 20px 0;
+}
+
+/* ================= SAVINGS BOX ================= */
+#para h4 {
+    background: #e8f5e9;
+    padding: 10px;
+    border-radius: 7px;
+    margin: 10px 0;
+    color: #1b5e20;
+    font-weight: 700;
+    border-left: 5px solid #43a047;
+}
+
+/* ================= TABLE ================= */
+#energyTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    font-size: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table Header */
+#energyTable thead th {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: #ffffff;
+    padding: 12px;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 2px solid #1b5e20;
+}
+
+/* Table Body */
+#energyTable tbody td {
+    padding: 10px 8px;
+    text-align: center;
+    color: #1b5e20;
+    border-bottom: 1px solid #c8e6c9;
+}
+
+/* First column emphasis */
+#energyTable tbody td:first-child {
+    text-align: left;
+    font-weight: 700;
+    background: #f1f8e9;
+}
+
+/* Zebra striping */
+#energyTable tbody tr:nth-child(even) {
+    background: #f9fff9;
+}
+
+/* Hover effect */
+#energyTable tbody tr:hover {
+    background: #e8f5e9;
+    transition: background 0.2s ease;
+}
+
+/* Highlight last rows (Totals) */
+#energyTable tbody tr:last-child,
+#energyTable tbody tr:nth-last-child(2) {
+    background: #c8e6c9;
+    font-weight: 800;
+}
+
+/* Rounded corners */
+#energyTable thead th:first-child {
+    border-top-left-radius: 12px;
+}
+#energyTable thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    body > div {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #left, #right {
+        width: 100%;
+    }
+
+    #energyTable {
+        font-size: 13px;
+    }
+}
+</style>
+
+</head>
+<body>
+    <div>
+     <!--Data entry Region on left-->   
+    <div id="left">
+    <h1>HT-EB Bill Savings Calculator</h1>
+    <p>rpu= rate per unit</p>
+    <label>C1 (9.85 rpu): </label>
+    <input type="number" placeholder="Enter a number" id="val1">  <br><br>
+    <label>C2 (9.85 rpu): </label>
+    <input type="number" placeholder="Enter a number" id="val2"> <br><br>
+    <label>C4 (7.88 rpu): </label>
+    <input type="number" placeholder="Enter a number" id="val4"> <br><br>
+    <label>C5 (7.49 rpu): </label>
+    <input type="number" placeholder="Enter a number" id="val5"> <br><br>
+    
+    <label>Percentage of Solar :</label>
+    <input type="number" placeholder="Enter a percentage" id="percent"> <br><br>
+    <center><button type="button" onclick="per()">Calculate</button> </center>
+    </div>
+    <!--Output region on right-->
+    <div id="right">
+        
+        <div id="topTable"></div>
+        <h3 id="total"></h3>
+        <p id="para"></p>
+    </div>
+
+    </div>
+</body>
+<script>
+    var total=0,solsav=0,winsav=0,costtotal=0,prevtot=0;
+    function per(){
+
+        const topcontainer=document.getElementById("topTable");
+        
+        const reqtable=document.createElement("table");
+        reqtable.id="energyTable";
+        const reqthead=document.createElement("thead");
+        reqthead.innerHTML=`
+             <tr>
+                <th>Type</th>
+                <th>C1</th>
+                <th>C2</th>
+                <th>C3</th>
+                <th>C4</th>
+                <th>C5</th>
+                <th>Total</th>
+            </tr>
+        `;
+        const reqtbody=document.createElement("tbody");
+        var C1 = parseFloat(document.getElementById("val1").value || 0);
+        var C2 = parseFloat(document.getElementById("val2").value || 0);
+        var C4 = parseFloat(document.getElementById("val4").value || 0);
+        var C5 = parseFloat(document.getElementById("val5").value || 0);
+        total = C1+C2+C4+C5;
+
+        if(topcontainer){
+            if(total!=prevtot){
+                topcontainer.innerHTML="";
+            }
+        }
+
+        var reqrow=document.createElement('tr');
+        var perc=(parseFloat(document.getElementById('percent').value || 0)/100);
+        reqrow.innerHTML=`
+                <td>Reqirement total</td>
+                <td>${C1}</td>
+                <td>${C2}</td>
+                <td>0</td>
+                <td>${C4}</td>
+                <td>${C5}</td>
+                <td>${total}</td>
+        `;
+        reqtbody.appendChild(reqrow);
+        var sc1,sc4,wc1,wc2,wc4,wc5;
+        
+        C1*=9.85;
+        C2*=9.85;
+        C4*=7.88;
+        C5*=7.49;
+        costtotal=C1+C2+C4+C5;
+        reqrow=document.createElement('tr');
+        var solarunits=(total*perc); 
+        sc1=Math.round(solarunits*0.22);
+        sc4=Math.round(solarunits*0.78);
+        reqrow.innerHTML=`
+                <td>Solar(${perc*100}%)</td>
+                <td>${sc1}</td>
+                <td>0</td>
+                <td>0</td>
+                <td>${sc4}</td>
+                <td>0</td>
+                <td>${sc1+sc4}</td>
+        `;
+        reqtbody.appendChild(reqrow);
+
+        reqrow=document.createElement('tr');
+        var windunits=(total*(1-perc));
+           
+        wc1=Math.round(windunits*0.16);
+        wc2=Math.round(windunits*0.15);
+        wc4=Math.round(windunits*0.42);
+        wc5=Math.round(windunits*0.27);
+        reqrow.innerHTML=`
+                <td>Wind(${Math.round((1-perc)*100)}%)</td>
+                <td>${wc1}</td>
+                <td>${wc2}</td>
+                <td>0</td>
+                <td>${wc4}</td>
+                <td>${wc5}</td>
+                <td>${wc1+wc2+wc4+wc5}</td>
+        `;
+        reqtbody.appendChild(reqrow);    
+        
+        reqrow=document.createElement('tr');
+        reqrow.innerHTML=`
+                <td>Power purchase from EB</td>
+                <td>${Math.round(C1)}</td>
+                <td>${Math.round(C2)}</td>
+                <td>0</td>
+                <td>${Math.round(C4)}</td>
+                <td>${Math.round(C5)}</td>
+                <td>${(Math.round(costtotal))}</td>
+        `;
+        reqtbody.appendChild(reqrow);
+        
+          
+        sc1*=6.35;
+        sc4*=6.35;
+            
+        solsav= Math.round(sc1+sc4);  
+       
+        reqrow=document.createElement('tr');
+        reqrow.innerHTML=`
+                <td>Solar-Rate as per PP tarrif(Rs.6.35)</td>
+                <td>${Math.round(sc1)}</td>
+                <td>0</td>
+                <td>0</td>
+                <td>${Math.round(sc4)}</td>
+                <td>0</td>
+                <td>${solsav}</td>
+        `;
+         reqtbody.appendChild(reqrow);
+        
+       // document.getElementById("total").innerText = "The Total value: " +Math.round(costtotal*10)/10;
+
+        wc1*=6.70;
+        wc2*=6.70;
+        wc4*=6.70;
+        wc5*=6.70;
+        windunits=Math.round(windunits);
+        winsav=Math.round(wc1+wc2+wc4+wc5);
+        reqrow=document.createElement('tr');
+        reqrow.innerHTML=`
+                <td>Wind-Rate as per PP tarrif(Rs.6.70)</td>
+                <td>${Math.round(wc1)}</td>
+                <td>${Math.round(wc2)}</td>
+                <td>0</td>
+                <td>${Math.round(wc4)}</td>
+                <td>${Math.round(wc5)}</td>
+                <td>${winsav}</td>
+        `;
+         reqtbody.appendChild(reqrow);    
+        
+        var totsav=costtotal-(solsav+winsav);  
+        reqrow=document.createElement('tr');
+        reqrow.innerHTML=`
+                <td>Total Saving</td>
+                <td>${Math.round(C1-(wc1+sc1))}</td>
+                <td>${Math.round(C2-wc2)}</td>
+                <td>0</td>
+                <td>${Math.round(C4-(wc4+sc4))}</td>
+                <td>${Math.round(C5-wc5)}</td>
+                <td>${Math.round(totsav)}</td>
+        `;
+         reqtbody.appendChild(reqrow);   
+             reqrow=document.createElement('tr');
+        reqrow.innerHTML=`
+                <td>Total Net Saving per unit</td>
+                
+                <td>${Math.round((totsav/total)*100)/100}</td>
+        `;
+         reqtbody.appendChild(reqrow); 
+          
+          
+
+            
+        reqtable.appendChild(reqthead);
+        reqtable.appendChild(reqtbody);
+        topcontainer.appendChild(reqtable);
+        prevtot=total;
+        
+    }
+</script>
+</html>
